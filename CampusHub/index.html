@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAMPUS--HUB – Register and Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button class="theme" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+<div class="shell">
+  <aside class="side">
+    <div>
+      <div class="brand">CAMPUS--HUB</div>
+      <h2>Your library and campus store, one account.</h2>
+      <p>Borrow books, buy notes and calculators, and track every order and due date.</p>
+    </div>
+    <div class="shelf" id="shelf" aria-hidden="true"></div>
+  </aside>
+
+  <main class="main">
+    <div class="card">
+      <div class="steps" role="tablist" id="steps">
+        <button class="step" role="tab" id="tab-register" aria-selected="true">1. Register</button>
+        <button class="step" role="tab" id="tab-login" aria-selected="false">2. Login</button>
+      </div>
+
+      <!-- REGISTER -->
+      <section id="registerView">
+        <h1>Create your account</h1>
+        <p class="sub">Use your college details so the library can link loans to you.</p>
+        <form id="regForm" novalidate>
+          <div class="f"><label for="rName">Full name</label><input id="rName" autocomplete="name"><div class="err" data-for="rName"></div></div>
+          <div class="f"><label for="rCollege">College name</label><input id="rCollege" autocomplete="organization" placeholder="Enter your college name"><div class="err" data-for="rCollege"></div></div>
+          <div class="row">
+            <div class="f"><label for="rSid">Student ID</label><input id="rSid" autocomplete="off" placeholder="e.g. 22CS1045"><div class="err" data-for="rSid"></div></div>
+            <div class="f"><label for="rEmail">College email</label><input id="rEmail" type="email" autocomplete="email"><div class="err" data-for="rEmail"></div></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="rDept">Department</label>
+              <select id="rDept"><option value="">Select</option><option>Computer Science</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Electrical</option><option>Commerce</option><option>Arts and Science</option></select>
+              <div class="err" data-for="rDept"></div></div>
+            <div class="f"><label for="rSem">Semester</label>
+              <select id="rSem"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+              <div class="err" data-for="rSem"></div></div>
+          </div>
+          <div class="f"><label for="rPw">Password</label>
+            <div class="pw"><input id="rPw" type="password" autocomplete="new-password"><button type="button" data-toggle="rPw">Show</button></div>
+            <div class="meter"><b id="meterBar"></b></div>
+            <div class="hint" id="meterTxt">At least 8 characters with a letter and a number.</div>
+            <div class="err" data-for="rPw"></div></div>
+          <div class="f"><label for="rPw2">Confirm password</label>
+            <div class="pw"><input id="rPw2" type="password" autocomplete="new-password"><button type="button" data-toggle="rPw2">Show</button></div>
+            <div class="err" data-for="rPw2"></div></div>
+          <button class="btn" type="submit">Create account</button>
+        </form>
+        <p class="alt">Already registered? <button class="link" type="button" data-go="login">Log in</button></p>
+      </section>
+
+      <!-- LOGIN -->
+      <section id="loginView" class="hidden">
+        <h1>Welcome back</h1>
+        <p class="sub">Log in with your email or student ID.</p>
+        <div id="loginBanner" class="banner hidden" role="status"></div>
+        <form id="logForm" novalidate>
+          <div class="f"><label for="lId">Email or student ID</label><input id="lId" autocomplete="username"><div class="err" data-for="lId"></div></div>
+          <div class="f"><label for="lPw">Password</label>
+            <div class="pw"><input id="lPw" type="password" autocomplete="current-password"><button type="button" data-toggle="lPw">Show</button></div>
+            <div class="err" data-for="lPw"></div></div>
+          <button class="btn" type="submit">Log in</button>
+        </form>
+        <p class="alt">New here? <button class="link" type="button" data-go="register">Create an account</button></p>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashView" class="hidden">
+        <header class="dash-header">
+          <div><p class="eyebrow">CAMPUS--HUB</p><h1 id="dHello"></h1></div>
+          <button class="avatar" id="dAvatar" type="button" aria-label="Open my details"></button>
+        </header>
+
+        <section id="homePage" class="dash-page">
+          <div class="summary-card">
+            <div class="summary-label"><span class="summary-icon" aria-hidden="true">◇</span> CAMPUS STORE</div>
+            <div class="summary-main"><strong id="homeItemTotal">0</strong><span>products listed</span></div>
+            <div class="summary-stats">
+              <div><strong id="homeInStock">0</strong><span>In stock</span></div>
+              <div><strong id="homeCategories">0</strong><span>Categories</span></div>
+              <div><strong id="homeOutOfStock">0</strong><span>Out of stock</span></div>
+            </div>
+          </div>
+          <h2 class="section-label" id="homeAttentionTitle">NEEDS YOUR ATTENTION</h2>
+          <div id="homeAttention" class="attention-list"></div>
+        </section>
+
+        <section id="shopPage" class="dash-page hidden">
+          <p class="sub">Choose Buy or Rent on each item. Prices are in rupees. Late returns cost ₹5 per day.</p>
+          <div class="shop-top"><input id="sQ" type="search" placeholder="Search books, notes, calculators" aria-label="Search items" style="max-width:320px"><div class="tabs" id="chips"></div></div>
+          <div id="shopMain"></div>
+        </section>
+
+        <section id="cartPage" class="dash-page hidden" aria-labelledby="cartHeading">
+          <h2 id="cartHeading">Your cart</h2>
+          <p class="sub">Review items before placing your order.</p>
+          <div id="cartBox" class="cart" aria-live="polite"></div>
+        </section>
+
+        <section id="profilePage" class="dash-page hidden" aria-labelledby="profileHeading">
+          <h2 id="profileHeading">My details</h2>
+          <p class="sub">Your registered college details.</p>
+          <dl class="profile-details">
+            <div><dt>Full name</dt><dd id="profileName"></dd></div>
+            <div><dt>College name</dt><dd id="profileCollege"></dd></div>
+            <div><dt>Student ID</dt><dd id="profileSid"></dd></div>
+            <div><dt>College email</dt><dd id="profileEmail"></dd></div>
+            <div><dt>Department</dt><dd id="profileDept"></dd></div>
+            <div><dt>Semester</dt><dd id="profileSem"></dd></div>
+            <div><dt>Account created</dt><dd id="profileCreated"></dd></div>
+          </dl>
+          <button class="btn" id="logoutBtn" type="button">Log out</button>
+        </section>
+
+        <section id="adminPage" class="dash-page hidden" aria-labelledby="adminHeading">
+          <div id="adminBox" class="tile"><h2 id="adminHeading">Add an item available on campus</h2><p>Only the admin (first registered account) can add items. Leave rent price empty if the item cannot be rented. The 14 and 30 day rent prices are worked out from the 7 day price.</p>
+<form id="addForm" novalidate style="margin-top:12px"><div class="row"><div class="f"><label for="aCat">Category</label><select id="aCat"><option value="B">Books</option><option value="N">Notes</option><option value="C">Calculators</option><option value="S">Stationery</option><option value="L">Lab and project</option><option value="E">Essentials</option></select></div><div class="f"><label for="aName">Name</label><input id="aName"></div></div>
+<div class="row"><div class="f"><label for="aDet">Details (edition, shelf, subject)</label><input id="aDet"></div><div class="f"><label for="aPrice">Buy price (₹)</label><input id="aPrice" type="number" min="0"></div></div>
+<div class="row"><div class="f"><label for="aRent">Rent price per 7 days (₹, optional)</label><input id="aRent" type="number" min="0"></div><div class="f"><label for="aStock">Quantity in stock</label><input id="aStock" type="number" min="0"></div></div>
+<div class="err" id="aErr"></div><button class="btn" type="submit" style="max-width:200px">Add item</button></form></div>
+        </section>
+        <button class="fab hidden" id="quickAdd" type="button"><span aria-hidden="true">+</span> Add</button>
+        <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
+          <button type="button" data-page="home" aria-current="page">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+            <span>Home</span>
+          </button>
+          <button type="button" data-page="shop">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 9h16M8 5V3h8v2"/></svg></span>
+            <span>Shop</span>
+          </button>
+          <button type="button" data-page="cart">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01"/></svg></span>
+            <span>Cart <b id="cartCount">0</b></span>
+          </button>
+          <button type="button" data-page="profile">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg></span>
+            <span>Me</span>
+          </button>
+        </nav>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
