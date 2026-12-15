@@ -316,5 +316,25 @@
     });
   }
   refreshSharedState();
+  if(typeof EventSource==='function'){
+    var sharedEvents=new EventSource('/api/events');
+    sharedEvents.onmessage=function(event){
+      try{
+        var state=JSON.parse(event.data);
+        sharedKeys.forEach(function(k){
+          if(state[k]!==undefined){
+            mem[k]=state[k];
+            try{localStorage.setItem(k,JSON.stringify(state[k]))}catch(e){}
+          }
+        });
+        D=load('ch_items',[]);
+        if(me){
+          cartView();
+          view();
+          renderHome();
+        }
+      }catch(e){}
+    };
+  }
   setInterval(refreshSharedState,2000);
 })();

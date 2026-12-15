@@ -5,6 +5,7 @@ const path = require('path');
 const root = __dirname;
 const dataFile = path.join(root, 'data', 'campushub.json');
 const allowedKeys = new Set(['ch_users', 'ch_items', 'ch_orders', 'ch_stock']);
+const subscribers = new Set();
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -28,6 +29,9 @@ try {
 
 function writeState() {
   fs.writeFileSync(dataFile, JSON.stringify(state, null, 2));
+  subscribers.forEach(response => {
+    response.write('data: ' + JSON.stringify(state) + '\n\n');
+  });
 }
 
 function sendJson(response, status, value) {
@@ -61,6 +65,18 @@ const server = http.createServer(async (request, response) => {
 
   if (url.pathname === '/api/state' && request.method === 'GET') {
     sendJson(response, 200, state);
+    return;
+  }
+
+  if (url.pathname === '/api/events' && request.method === 'GET') {
+    response.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive'
+    });
+    response.write('data: ' + JSON.stringify(state) + '\n\n');
+    subscribers.add(response);
+    request.on('close', () => subscribers.delete(response));
     return;
   }
 
